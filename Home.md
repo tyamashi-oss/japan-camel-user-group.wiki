@@ -1,7 +1,7 @@
 # Japan Camel User Group (JCUG)
 
 ## ニュース
-* 第１回 Camel in Action 読書会2017/09/26 19:00〜21:00 [Red Hat株式会社 東京オフィス] 8F (https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
+* 第１回 Camel in Action 読書会2017/09/26 19:00〜21:00 [Red Hat株式会社 東京オフィス 8F]  (https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
   * 第１回目となります。是非ご参加ください。
   * 書籍をご購入いただかなくてもご参加いただけます。もしも可能な方はご購入ください。
   * 同時に今後の運営方法についてもご相談させてください。
