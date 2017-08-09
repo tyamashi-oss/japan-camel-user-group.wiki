@@ -3,6 +3,7 @@
 ## ニュース
 * 第１回 Camel in Action 読書会2017/09/26 19:00〜21:00 [Red Hat株式会社 東京オフィス] 8F (https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
   * 第１回目となります。是非ご参加ください。
+  * 書籍をご購入いただかなくてもご参加いただけます。もしも可能な方はご購入ください。
   * 同時に今後の運営方法についてもご相談させてください。
 
 ## 活動の目的
@@ -16,7 +17,7 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
     * 著 Claus Ibsen氏, Jonathan Anstey氏
     * ![](https://user-images.githubusercontent.com/27920264/29101967-d36b94a8-7cf0-11e7-864c-e97f6734c976.jpeg)
     * [進め方](https://github.com/tyamashi/japan-camel-user-group/wiki/Guidance)
-    * [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレ)
+    * [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレート)
     * 第１回 読書会2017/09/26 19:00〜
 
 ###  フォーラム
