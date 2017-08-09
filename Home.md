@@ -1,8 +1,9 @@
 # Japan Camel User Group (JCUG)
 
 ## ニュース
-* 第１回 Camel in Action 読書会2017/09/26 19:00〜 [Red Hat株式会社 東京オフィス](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
+* 第１回 Camel in Action 読書会2017/09/26 19:00〜21:00 [Red Hat株式会社 東京オフィス](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
   * 第１回目となります。是非ご参加ください。
+  * 同時に今後の運営方法についてもご相談させてください。
 
 ## 活動の目的
 Japan Camel User Group(JCUG)は、読書会や勉強会を通して、Apache Camelの普及と技術向上および技術者交流を目的とした団体です。
@@ -23,7 +24,7 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
 
 ## 発足/壮行会
 * 2017/08/08 恵比寿某所にて 
-  * 真ん中右寄りにいるのが、Apache Camelプロジェクトのヘッドを務め、「Camel in Action」著者でもあるClaus Ibsen氏
+  * 真ん中右寄りにいるのがClaus Ibsen氏(Apache Camelプロジェクトのヘッド。「Camel in Action」著者。)
   * Japan Camel User Group(JCUG)発足の壮行会ともなりました。
   * ![](https://user-images.githubusercontent.com/27920264/29102228-8a769d90-7cf2-11e7-8cf2-6243e84d3032.jpg)
 
