@@ -1,5 +1,8 @@
 # Japan Camel User Group (JCUG)
 
+## News
+第１回 Camel in Action 読書会2017/09/26 19:00〜 [Red Hat株式会社 東京オフィス](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
+
 ## 活動の目的
 Japan Camel User Group(JCUG)は、Apache Camelの普及と技術向上および技術者交流を目的とした団体です。
 
