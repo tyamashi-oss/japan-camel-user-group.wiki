@@ -8,10 +8,11 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
 ## 活動
 
 * 読書会 
-** Camel in Action, Second Edition : https://www.manning.com/books/camel-in-action-second-edition
-*** [進め方](https://github.com/tyamashi/japan-camel-user-group/wiki/Guidance)
-*** [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレ)
-*** 第１回 読書会2017/09/26 19:00〜
+  * Camel in Action, Second Edition: https://www.manning.com/books/camel-in-action-second-edition
+    * /Users/tomonari/Downloads/DGtg0CVVoAEm-Kb.jpg
+    * [進め方](https://github.com/tyamashi/japan-camel-user-group/wiki/Guidance)
+    * [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレ)
+    * 第１回 読書会2017/09/26 19:00〜
 
 * フォーラム
 ** 準備中
