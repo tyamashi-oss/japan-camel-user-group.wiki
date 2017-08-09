@@ -1,4 +1,4 @@
-# Japan Camel User Group
+# Japan Camel User Group (JCUG)
 
 ## 目的
 Japan Camel User Group(JCUG)は、Apache Camelの普及と技術向上および技術者交流を目的とした団体です。
@@ -8,7 +8,7 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
 
 ## 活動
 
-* 読書会 
+###  読書会 
   * Camel in Action, Second Edition: https://www.manning.com/books/camel-in-action-second-edition
     * ![](https://user-images.githubusercontent.com/27920264/29101967-d36b94a8-7cf0-11e7-864c-e97f6734c976.jpeg)
     * 著 Claus Ibsen氏, Jonathan Anstey氏
@@ -16,10 +16,10 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
     * [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレ)
     * 第１回 読書会2017/09/26 19:00〜
 
-* フォーラム
-** 準備中
+###  フォーラム
+* 準備中
 
-## 
+## 壮行会
 * 2017/08/08 恵比寿某所にて 
   * 真ん中右寄りにいるのが、Apache Camelプロジェクトのヘッドを務め、「Camel in Action」著者でもあるClaus Ibsen氏
   * Japan Camel User Group(JCUG)発足の壮行会ともなりました。
