@@ -5,7 +5,7 @@
   * 「**第１回 Camel in Action 読書会**」 2017/09/26 19:00〜21:00 [Red Hat株式会社 東京オフィス 8F](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
     * 第１回目となります。是非ご参加ください。
     * まだ書籍をご購入いただいていない方は、購入せずに当日ご参加ください。
-      * Claus氏によりいくつかebookを提供頂いておりますので継続してご参加いただける方にお渡しします。数に限りがありますので予めご了承ください。
+      * Claus Ibsen氏によりいくつかEBookを提供頂いておりますので継続してご参加いただける方にお渡しします。数に限りがありますので予めご了承ください。
     * 同時に今後の運営方法についてもご相談させてください。
 * [2017/08/10のニュース] 
   * 「**[Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc)**」 の資料が公開されました。
