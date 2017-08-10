@@ -8,7 +8,7 @@
       * Claus氏によりいくつかebookを提供頂いておりますので継続してご参加いただける方にお渡しします。数に限りがありますので予めご了承ください。
     * 同時に今後の運営方法についてもご相談させてください。
 * [2017/08/10のニュース] 
-  * [Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc) の資料が公開されました。
+  * 「[Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc)」 の資料が公開されました。
 
 ## 活動の目的
 Japan Camel User Group(JCUG)は、資料公開/読書会/勉強会を通して、Apache Camelの普及と技術向上および技術者交流を目的とした団体です。
