@@ -1,12 +1,16 @@
 # Japan Camel User Group (JCUG)
 
-## ニュース
-* [2017/08/09のニュース] 
-  * 「**第１回 Camel in Action 読書会**」 2017/09/26 19:00〜 [Red Hat株式会社 東京オフィス 8F](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
-    * 第１回目となります。第１回目はCamelの概要を説明する内容にもなっていますのでこの回だけ興味あるという方も、是非ご参加ください。
+## 次回の勉強会
+  * 「**第１回 Camel in Action 読書会**」**2017/09/26(火) 19:00〜** [Red Hat株式会社 東京オフィス 8F](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
+    * 第１回目となります。Camelの概要を説明する内容にもなっていますのでこの回だけ興味あるという方も、是非ご参加ください。
     * まだ書籍をご購入いただいていない方は、購入せずに当日ご参加ください。
       * Claus Ibsen氏によりいくつかEBookを提供頂いておりますので、継続してご参加いただける方にお渡しします。数に限りがありますので予めご了承ください。
     * 当日は同時に今後の運営方法についてもご相談させてください。
+
+## ニュース
+* [2017/08/31のニュース] 
+  * 「**[Apache Camel 2.19.0 の新機能](http://qiita.com/tadayosi/items/ab5c548b4ea500665e65)**」
+    > Apache Camel 2.19.0 がリリースされたので、注目機能をまとめてみる。
 * [2017/08/10のニュース] 
   * 「**[Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc)**」 の資料が公開されました。
     > Camelのメモリ使用量を実測し、メモリ使用量の傾向と変動要素との関係を解説します。 最後に、幾つかのQ&Aを通じて、開発時のメモリ関連のベストプラクティスを紹介します。
@@ -20,13 +24,16 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
   * [Camel in Action, Second Edition](https://www.manning.com/books/camel-in-action-second-edition)
     * 著 Claus Ibsen氏, Jonathan Anstey氏
     * ![](https://user-images.githubusercontent.com/27920264/29101967-d36b94a8-7cf0-11e7-864c-e97f6734c976.jpeg)
-    * [進め方](https://github.com/tyamashi/japan-camel-user-group/wiki/Guidance)
-    * [読書会要約テンプレート](/tyamashi/japan-camel-user-group/wiki/要約テンプレート)
-    * 第１回 読書会2017/09/26 19:00〜
+    * [進め方](/tomonari-yamashita/japan-camel-user-group/wiki/Guidance) 準備中
+    * [読書会要約テンプレート](/tomonari-yamashita/japan-camel-user-group/wiki/要約テンプレート) 準備中
+    * 第１回 読書会2017/09/26(火) 19:00〜
 
 ##  公開資料
 * [Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc) (2017/08/10)
   > Camelのメモリ使用量を実測し、メモリ使用量の傾向と変動要素との関係を解説します。 最後に、幾つかのQ&Aを通じて、開発時のメモリ関連のベストプラクティスを紹介します。
+* 
+* 「[Apache Camel 2.19.0 の新機能](http://qiita.com/tadayosi/items/ab5c548b4ea500665e65)」
+  > Apache Camel 2.19.0 がリリースされたので、注目機能をまとめてみる。
 
 ###  フォーラム
 * 準備中
