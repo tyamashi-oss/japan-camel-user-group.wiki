@@ -10,30 +10,34 @@ Camelが提供する主な機能は、アダプタ、データ変換、ルーテ
 今回はCamelの詳細には触れない。その代わりに、Camelは何ができ、そしてなぜ学ぶ必要があるのかを説明する。
 
 # ダイレクトに意図を表現できるCamel
-Camelには様々な機能があるが基本的な動きはシンプルだ。Camelでの処理は、データを自身で取りに行ったり(ポール)、誰かから受け取る（プル）ことで開始される。例えば、CSVファイルを読み取ったり、HTTPでJSONによるリクエストを受け取ったりした場合だ。そして、受け取ったデータを加工し、次の転送先を判断して、そしてそこへデータを送る。基本的にはこれだけだ。データの受信元/送信先としてRESTやSOAP通信、メッセージキュー、データベース、ファイル送信、メール送信など様々なものと連携できる.
+Camelには様々な機能があるが基本的な動きはシンプルだ。Camelでの処理は、データを自身で取りに行ったり(ポール)、誰かから受け取る（プル）ことで開始される。例えば、CSVファイルを読み取ったり、HTTPでJSONによるリクエストを受け取ったりした場合だ。そして、受け取ったデータを加工し、次の転送先を判断して、そこへデータを送る。基本的にはこれだけだ。データの受信元/送信先としてRESTやSOAP通信、メッセージキュー、データベース、ファイル送信、メール送信など様々なものと連携できる.
 
-実際のコードを一部見てみよう。この例はRESTのサービスを公開しで、データベースにアクセスしてレスポンスしたり、メッセージキューにイベントとしてメッセージを登録する場合の例だ。
+実際のコードを一部見てみよう。この例はRESTのサービスを公開して、データベースにアクセスしてレスポンスしたり、メッセージキューにイベントとしてメッセージを登録する場合の例だ。
 
-
-// TODO　未実装。具体的ないい例のコードと概念図を作成する。実装したら大変と思ってしまうような。
-~~~
+~~~java
 public static class HelloRoute extends RouteBuilder {
-    @Override
-    public void configure() {
-        rest("/users")　// /usersのパスでREST通信を受け取る
-            .hystrix()　// hystrixによるサーキットブレーカーを有効にする
-                .hystrixConfiguration().circuitBreakerRequestVolumeThreshold(10)   .metricsRollingPercentileWindowInMilliseconds(5000)
-                .end()     
-            .get("{userid}")
-                .route()
-                .bean("hello")
-                .log("${body}")
-                .endRest()
-            .post()
-                .route()
-                .to("sql:insert into user(name, email) values('${header.name}','${header.email}')"))
-                .to("jms:UserCreated");
-    }
+  @Override
+  public void configure() {
+    rest("/users")
+      .post()
+        .route()
+           .hystrix()
+              // hystrixによるサーキットブレーカーの設定
+              // 10秒以内に2回以上のエラーが発生したらサービスをクローズする
+              .hystrixConfiguration()
+                .circuitBreakerRequestVolumeThreshold(10)
+                .metricsRollingPercentileWindowInMilliseconds(10000)
+              .end()
+                .unmarshal().json(JsonLibrary.Gson,Map.class) // JSONをMapオブジェクトに変換
+              .log("Creating new user: name:${body.name}, email:${body.email}") // ログの出力
+              .to("sql:insert into user(name, email) values(:#name,:#email)") // DBにデータを保存
+              .to("xslt://sample/usercreated.xsl").to("jms:UserCreated") // メールの文面を作成
+              .setHeader("to", simple("${body.email}")).to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}") // 登録したユーザへメールを送信
+              .onFallback()
+                .transform().constant("Fallback message")
+              .end();
+
+  }
 }　
 ~~~
 
@@ -66,7 +70,12 @@ Camelには高度な機能がたくさんあるが、それら機能をよりよ
 
 ![Camelのアーキテクチャ](https://user-images.githubusercontent.com/27920264/30095144-a0f1735e-930b-11e7-9b4b-0bbfc70aba09.png)
 
-// TODO ここにごく簡単なJavaDSLを入れる
+~~~
+    from("file:orderdata/inbox?recursive=true&include=.*csv$") // Consumer
+        .process().body(this::process1)) // Processor 1
+        .process().body(this::process2)) // Processor 2
+        .to("jms:queue:order"); // Producer
+~~~
 
 Camelの汎用性は、シンプルだが強力な構造によって支えられている。データを運ぶ袋としての「メッセージとエクスチェンジ」、メッセージの加工やルーティングを行う「プロセッサ」、外側とをつなぐアダプタとしての「エンドポイント」、そしてエンドポイントとプロセッサを組み合わせた一連のフローにである「ルート」だ。Camelのアプリケーションは、このルートを単位として組み合わせていくことで、全体としてサービスやシステムを形作っていく。この構造は、システム間統合の叡智を集約したEnterprise Integration Patterns(EIP)に基いている。
 
@@ -159,7 +168,7 @@ Camelはテストのしやすさが考慮されている。エンドポイント
 > Camelに興味を持った方は、「Camal In Action」の読書会を定期的に実施しておりますので、是非ご参加ください。
 
 # まとめ
-Camelが提供する機能や特徴を見てきた。既に初回のリリースから8年以上が経っているApache Camelではあるが、現在の新技術にあわせて今も進化が続いている。特にクラウド、マイクロサービスといったシステムでは必須とも言える様々な機能が提供され、これらを実装するため必要不可欠な薄いインフラとして確固たる地位を築き始めている。
+Camelが提供する機能や特徴を見てきた。現在の新技術にあわせてApache Camelは今も進化が続いている。特にクラウド、マイクロサービスといった技術を用いたシステム開発の浸透につれ、これらに必須の様々な機能が提供されているCamelは、必要不可欠な薄いインフラとして確固たる地位を築き始めている。
 
 Camelは普段のプログラミングの多くの側面に対応し、簡単な処理から複雑な問題にまで対応した、とても汎用的で拡張可能なライブラリだ。これはEIPに基づいたシンプルで強力な構造に支えられている。Camelでのプログラミングは驚くほどにシンプルで無駄がない。Camelでのプログラミングはコーディングであり、また設定であり、そしてそれらの調和によってプログラマの意図を直接反映させることができるものだ。
 
