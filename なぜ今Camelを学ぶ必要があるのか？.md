@@ -12,31 +12,51 @@ Camelが提供する主な機能は、アダプタ、データ変換、ルーテ
 # ダイレクトに意図を表現できるCamel
 Camelには様々な機能があるが基本的な動きはシンプルだ。Camelでの処理は、データを自身で取りに行ったり(ポール)、誰かから受け取る（プル）ことで開始される。例えば、CSVファイルを読み取ったり、HTTPでJSONによるリクエストを受け取ったりした場合だ。そして、受け取ったデータを加工し、次の転送先を判断して、そこへデータを送る。基本的にはこれだけだ。データの受信元/送信先としてRESTやSOAP通信、メッセージキュー、データベース、ファイル送信、メール送信など様々なものと連携できる.
 
-実際のコードを一部見てみよう。この例はRESTのサービスを公開して、データベースにアクセスしてレスポンスしたり、メッセージキューにイベントとしてメッセージを登録する場合の例だ。
+実際のコードを一部見てみよう。この例はRESTのサービスを公開して以下を行っている。
+- ユーザを登録するリクエストを受け取る
+- DBにユーザデータを登録する
+- テンプレートエンジンでメールの文面を作成して、ユーザにメールを送信する
+- ユーザが追加されたことを他のシステムに通知するためのイベント(XML)をキューに登録する
+- DB登録時やキュー登録時にエラーが発生したら、このサービス自体をクローズ状態にして即座に応答を返す
 
 ~~~java
 public static class HelloRoute extends RouteBuilder {
   @Override
   public void configure() {
+    // usersのパスにpostが送信されたら処理を開始
+    // 次のようなリクエストを想定 {name:"username_1", email:"xxxx@redhat.com"}
     rest("/users")
       .post()
         .route()
            .hystrix()
-              // hystrixによるサーキットブレーカーの設定
+              // サーキットブレーカーの設定
               // 10秒以内に2回以上のエラーが発生したらサービスをクローズする
               .hystrixConfiguration()
                 .circuitBreakerRequestVolumeThreshold(10)
                 .metricsRollingPercentileWindowInMilliseconds(10000)
               .end()
-                .unmarshal().json(JsonLibrary.Gson,Map.class) // JSONをMapオブジェクトに変換
-              .log("Creating new user: name:${body.name}, email:${body.email}") // ログの出力
-              .to("sql:insert into user(name, email) values(:#name,:#email)") // DBにデータを保存
-              .to("xslt://sample/usercreated.xsl").to("jms:UserCreated") // メールの文面を作成
-              .setHeader("to", simple("${body.email}")).to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}") // 登録したユーザへメールを送信
-              .onFallback()
-                .transform().constant("Fallback message")
-              .end();
+              // JSONをMapオブジェクトに変換
+              .unmarshal().json(JsonLibrary.Gson,Map.class) 
+              // DBにUserデータを保存 
+              .to("sql:insert into user(name, email) values(:#name,:#email)")
+              // [サブルート呼び出し]ユーザへメールを送信
+              .wireTap("direct:createuserMail")
+              // ユーザが追加されたことを他のシステムに通知するためのイベント(XML)をキューに登録する
+              .to("xslt://sample/usercreated.xsl").to("jms:UserCreated")
+              // 成功を応答する
+              .transform().constant("{result:\"true\"}")
+              // ログの出力
+              .log("Created new user: name:${body.name}, email:${body.email}")
+            // エラーやサービスがクローズされている場合には、失敗を応答する
+            .onFallback()
+                .transform().constant("{result:\"false\"}")
+            .end();
 
+    // メールの文面をテンプレートを用いて作成しユーザへメールを送信(サブルート)
+    from("direct:createuserMail")
+      .to("velocity:etc/createduser.vm")
+      .setHeader("to", simple("${body.email}"))
+      .to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}") 
   }
 }　
 ~~~
