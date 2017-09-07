@@ -51,7 +51,7 @@ rest("/users")
 
 // メールの文面をテンプレートを用いて作成し、ユーザへメールを送信(サブルート)
 from("direct:createdUserNotificationMail")
-  .to("velocity:etc/createduser.vm")
+  .to("velocity:template/velocity/createdUserNotification.vm")
   .setHeader("to", simple("${body.email}"))
   .to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}");
 ~~~
@@ -86,10 +86,11 @@ Camelには高度な機能がたくさんあるが、それら機能をよりよ
 ![Camelのアーキテクチャ](https://user-images.githubusercontent.com/27920264/30095144-a0f1735e-930b-11e7-9b4b-0bbfc70aba09.png)
 
 ~~~
-    from("jetty:https://localhost:8080/orders?httpMethodRestrict=POST&sslContextParameters=#ssl") // Consumer
-        .process().body(this::process1)) // Processor 1
-        .process().body(this::process2)) // Processor 2
-        .to("jms:queue:order?timeToLive=86400000"); // Producer
+// Consumer
+from("jetty:http://localhost:8080/orders?httpMethodRestrict=POST") 
+    .process().body(this::process1)) // Processor 1
+    .process().body(this::process2)) // Processor 2
+    .to("jms:queue:order?timeToLive=86400000"); // Producer
 ~~~
 
 Camelの汎用性は、シンプルだが強力な構造によって支えられている。データを運ぶ袋としての「メッセージとエクスチェンジ」、メッセージの加工やルーティングを行う「プロセッサ」、外側とをつなぐアダプタとしての「エンドポイント」、そしてエンドポイントとプロセッサを組み合わせた一連のフローにである「ルート」だ。Camelのアプリケーションは、このルートを単位として組み合わせていくことで、全体としてサービスやシステムを形作っていく。この構造は、システム間統合の叡智を集約したEnterprise Integration Patterns(EIP)に基いている。
