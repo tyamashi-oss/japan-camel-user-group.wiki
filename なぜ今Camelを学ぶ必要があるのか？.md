@@ -10,55 +10,50 @@ Camelが提供する主な機能は、アダプタ、データ変換、ルーテ
 今回はCamelの詳細には触れない。その代わりに、Camelは何ができ、そしてなぜ学ぶ必要があるのかを説明する。
 
 # ダイレクトに意図を表現できるCamel
-Camelには様々な機能があるが基本的な動きはシンプルだ。Camelでの処理は、データを自身で取りに行ったり(ポール)、誰かから受け取る（プル）ことで開始される。例えば、CSVファイルを読み取ったり、HTTPでJSONによるリクエストを受け取ったりした場合だ。そして、受け取ったデータを加工し、次の転送先を判断して、そこへデータを送る。基本的にはこれだけだ。データの受信元/送信先としてRESTやSOAP通信、メッセージキュー、データベース、ファイル送信、メール送信など様々なものと連携できる.
+Camelには様々な機能があるが基本的な動きはシンプルだ。Camelでの処理は、データを自身で取りに行ったり、誰かから受け取ることで開始される。例えば、CSVファイルを読み取ったり、HTTPでJSONによるリクエストを受け取ったりした場合だ。そして、受け取ったデータを加工し、次の転送先を判断して、そこへデータを送る。基本的にはこれだけだ。データの受信元/送信先としてRESTやSOAP通信、メッセージキュー、データベース、ファイル送信、メール送信など様々なものと連携できる.
 
-実際のコードを一部見てみよう。この例はRESTのサービスを公開して以下を行っている。
+実際のコードを一部見てみよう。この例は次のようなJSONを受け付けるRESTサービスを公開する場合のサンプルコードだ。
 - ユーザを登録するリクエストを受け取る
 - DBにユーザデータを登録する
 - テンプレートエンジンでメールの文面を作成して、ユーザにメールを送信する
-- ユーザが追加されたことを他のシステムに通知するためのイベント(XML)をキューに登録する
-- DB登録時やキュー登録時にエラーが発生したら、このサービス自体をクローズ状態にして即座に応答を返す
+- ユーザの追加を他システムに通知するためのイベント(XML)をキューに登録する
+- DB登録時やキュー登録時にエラーが発生したら、このサービス自体をクローズ状態にして即座にエラー応答を返す
 
 ~~~java
-public static class HelloRoute extends RouteBuilder {
-  @Override
-  public void configure() {
-    // usersのパスにpostが送信されたら処理を開始
-    // 次のようなリクエストを想定 {name:"username_1", email:"xxxx@redhat.com"}
-    rest("/users")
-      .post()
-        .route()
-           .hystrix()
-              // サーキットブレーカーの設定
-              // 10秒以内に2回以上のエラーが発生したらサービスをクローズする
-              .hystrixConfiguration()
-                .circuitBreakerRequestVolumeThreshold(10)
-                .metricsRollingPercentileWindowInMilliseconds(10000)
-              .end()
-              // JSONをMapオブジェクトに変換
-              .unmarshal().json(JsonLibrary.Gson,Map.class) 
-              // DBにUserデータを保存 
-              .to("sql:insert into user(name, email) values(:#name,:#email)")
-              // [サブルート呼び出し]ユーザへメールを送信
-              .wireTap("direct:createuserMail")
-              // ユーザが追加されたことを他のシステムに通知するためのイベント(XML)をキューに登録する
-              .to("xslt://sample/usercreated.xsl").to("jms:UserCreated")
-              // 成功を応答する
-              .transform().constant("{result:\"true\"}")
-              // ログの出力
-              .log("Created new user: name:${body.name}, email:${body.email}")
-            // エラーやサービスがクローズされている場合には、失敗を応答する
-            .onFallback()
-                .transform().constant("{result:\"false\"}")
-            .end();
+// usersのパスにpostが送信されたら処理を開始
+// 次のようなリクエストを想定 {name:"username_1", email:"xxxx@redhat.com"}
+rest("/users")
+  .post()
+    .route()
+        .hystrix()
+          // サーキットブレーカーの設定
+          // 10秒以内に2回以上のエラーが発生したらサービスをクローズする
+          .hystrixConfiguration()
+            .circuitBreakerRequestVolumeThreshold(2)
+            .metricsRollingPercentileWindowInMilliseconds(10000)
+          .end()
+          // JSONをMapオブジェクトに変換
+          .unmarshal().json(JsonLibrary.Gson,Map.class) 
+          // DBにUserデータを保存 
+          .to("sql:insert into user(name, email) values(:#name,:#email)")
+          // [サブルート呼び出し(非同期)]ユーザへメールを送信
+          .wireTap("direct:createuserMail")
+          // ユーザの追加を他システムに通知するためのイベント(XML)をキューに登録する
+          .to("xslt://sample/usercreated.xsl").to("jms:UserCreated")
+          // 成功を応答する
+          .transform().constant("{result:\"true\"}")
+          // ログの出力
+          .log("Created new user: name:${body.name}, email:${body.email}")
+        // エラーやサービスがクローズされている場合には、失敗を応答する
+        .onFallback()
+            .transform().constant("{result:\"false\"}")
+        .end();
 
-    // メールの文面をテンプレートを用いて作成しユーザへメールを送信(サブルート)
-    from("direct:createuserMail")
-      .to("velocity:etc/createduser.vm")
-      .setHeader("to", simple("${body.email}"))
-      .to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}") 
-  }
-}　
+// メールの文面をテンプレートを用いて作成し、ユーザへメールを送信(サブルート)
+from("direct:createuserMail")
+  .to("velocity:etc/createduser.vm")
+  .setHeader("to", simple("${body.email}"))
+  .to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}");
 ~~~
 
 流れるようにプログラミングが行われており、コーディングとも設定ともつかない。ここでその詳細は説明しないが、それでも何が行われるのかは想像できると思う。これはやりたいことがダイレクトに表現できているということだ。
@@ -91,10 +86,10 @@ Camelには高度な機能がたくさんあるが、それら機能をよりよ
 ![Camelのアーキテクチャ](https://user-images.githubusercontent.com/27920264/30095144-a0f1735e-930b-11e7-9b4b-0bbfc70aba09.png)
 
 ~~~
-    from("file:orderdata/inbox?recursive=true&include=.*csv$") // Consumer
+    from("jetty:https://localhost:8080/orders?httpMethodRestrict=POST&sslContextParameters=#ssl") // Consumer
         .process().body(this::process1)) // Processor 1
         .process().body(this::process2)) // Processor 2
-        .to("jms:queue:order"); // Producer
+        .to("jms:queue:order?timeToLive=86400000"); // Producer
 ~~~
 
 Camelの汎用性は、シンプルだが強力な構造によって支えられている。データを運ぶ袋としての「メッセージとエクスチェンジ」、メッセージの加工やルーティングを行う「プロセッサ」、外側とをつなぐアダプタとしての「エンドポイント」、そしてエンドポイントとプロセッサを組み合わせた一連のフローにである「ルート」だ。Camelのアプリケーションは、このルートを単位として組み合わせていくことで、全体としてサービスやシステムを形作っていく。この構造は、システム間統合の叡智を集約したEnterprise Integration Patterns(EIP)に基いている。
@@ -181,7 +176,7 @@ Camelはテストのしやすさが考慮されている。エンドポイント
 
 # [PR] 日本でのCamelコミュニティ ~ Camel コミュニティ関係者より ~
 
-> Camelの人気は、海外と比べると日本では残念ながら今ひとつという感触を持っています。これにはEIPの学習ハードルの高さや、ファイル連携や共有データベースなどを用い連携を行ってきた実績への強い信頼があるのかもしれません。しかし、日本でもクラウドやマイクロサービスの採用の機会が増え状況が変わってきました。ファイル連携もイベントストリーミング技術による置き換えが進むものと思われます。Camelの出番です。
+> Camelの人気は、海外と比べると日本では残念ながら今ひとつという感触を持っています。これにはEIPの学習ハードルの高さや、ファイル連携や共有データベースなどを用い連携を行ってきた実績への強い信頼があるのかもしれません。しかし、日本でもクラウドやマイクロサービスの採用の機会が増えつつあり、またファイル連携や共有データベースも、ActiveMQやKafkaなどによるメッセージブローカーへの置き換えが行われるようになりました。Camelの出番です。
 >
 > この度、少しでもCamelのよさを知ってもらうために、Red Hat社の有志社員を中心として、Camelのユーザグループを作成する運びとなりました。（Red Hat社としての活動ではありません。参加者全員の自主的な活動により成り立っています。）ゆくゆくは日本でのCamelのオープンソースコミュニティを成熟させて、利用者を増やすことはもちろんのこと、機能追加の提案やプルリクエストなどの貢献が行なえるようなメンバーがでてくることも目指しています。Camelはコーディング規約やドキュメントも用意されているため開発に参加するハードルも低く、今後も新技術に対応したコンポーネント作りが求められていくはずです。実際にコンポーネント作りを通してCamelのコミッターになった方もいます。さらに幸運なことにCamelの開発に携わる日本人技術者さえいます。日本におけるCamelコミュニティの場から、お互いの貢献を通して、そしてお互いに還元できればと思っています。
 >
