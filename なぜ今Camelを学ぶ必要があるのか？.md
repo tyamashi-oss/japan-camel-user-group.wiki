@@ -95,7 +95,9 @@ from("jetty:http://localhost:8080/orders?httpMethodRestrict=POST")
 
 Camelの汎用性は、シンプルだが強力な構造によって支えられている。データを運ぶ袋としての「メッセージとエクスチェンジ」、メッセージの加工やルーティングを行う「プロセッサ」、外側とをつなぐアダプタとしての「エンドポイント」、そしてエンドポイントとプロセッサを組み合わせた一連のフローである「ルート」だ。Camelのアプリケーションは、このルートを単位として組み合わせていくことで、全体としてサービスやシステムを形作っていく。この構造は、システム間統合の叡智を集約したEnterprise Integration Patterns(EIP)[2]に基いている。
 
-エンドポイントは、REST/SOAP、ファイル、データベース(JDBCやJPAなど)、各種メッセージキューといった接続対象とルートを結びつけるためのアダプタだ。エンドポイントは、データを受け取る「コンシューマ」と、データを送信する「プロデューサ」として区別されることもある。エンドポイントへの設定はURI形式になっており、こうした設定を与えれば、本来は接続対象ごとに異なるはずのAPIやその詳細をうまく隠蔽しながら利用できるようにしてくれる。またメッセージのデータも接続先に応じた型変換が自動的に行われ、プログラマが行うべき地味な作業の多くを肩代わりしてくれる。この自動的な型変換を実現するためにCamelは内部に拡張可能な型変換ルールのリポジトリを保持している。
+エンドポイントは、REST/SOAP、ファイル、データベース(JDBCやJPAなど)、各種メッセージキューといった接続対象とルートを結びつけるためのアダプタだ。エンドポイントは、データを受け取る「コンシューマ」と、データを送信する「プロデューサ」として区別されることもある。エンドポイントへの設定はURI形式になっており、こうした設定を与えれば、本来は接続対象ごとに異なるはずのAPIやその詳細をうまく隠蔽しながら利用できるようにしてくれる。
+
+なお本来EIPはメッセージングを対象としたパターンであり、エンドポイントをメッセージブローカーとの接点として扱っていたが、Camelではこのエンドポイントの考え方を拡張して、あらゆる接続先から取得したデータをメッセージとして統一的に扱えるようにしている。またエンドポイント内では、メッセージのデータも接続先に応じた型変換が自動的に行われ、プログラマが行うべき地味な作業の多くを肩代わりしてくれる。この自動的な型変換を実現するためにCamelは内部に拡張可能な型変換ルールのリポジトリを保持している。
 
 プロセッサは、型変換やデータ変換といったメッセージの加工や、バリデーション、メッセージの送信先を決定するルーティングを行う。変換にはXPATHやXStreamやJAXBそしてラムダ式など様々な方法が可能で、ルーティングもCamelの提供する機能により簡単に行える。
 
@@ -191,12 +193,14 @@ Apache Camelの開発者であるClaus Ibsen氏は、Camelのことを「ツー�
 
 
 - [1] 
-    - Organizing Microservices – Modern Integration
-        - https://developers.redhat.com/blog/2017/08/02/organizing-microservices-modern-integration/
-    - Reference Architecture for Agile Integration
-        - https://developers.redhat.com/blog/2017/07/27/reference-architecture-for-agile-integration/ (英語) 
-        - http://playintegration.blogspot.jp/2017/09/reference-architecture-for-agile.html (邦訳) 
+  - Organizing Microservices – Modern Integration
+    - https://developers.redhat.com/blog/2017/08/02/organizing-microservices-modern-integration/
+  - Reference Architecture for Agile Integration
+    - https://developers.redhat.com/blog/2017/07/27/reference-architecture-for-agile-integration/ (英語) 
+    - http://playintegration.blogspot.jp/2017/09/reference-architecture-for-agile.html (邦訳) 
+
 - [2] Enterprise Integration Patterns
-    - http://www.enterpriseintegrationpatterns.com
+  - http://www.enterpriseintegrationpatterns.com
+
 - [3] Netflix Hystrix
-    - https://github.com/Netflix/Hystrix/wiki
+  - https://github.com/Netflix/Hystrix/wiki
