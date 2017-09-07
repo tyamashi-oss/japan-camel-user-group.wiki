@@ -37,7 +37,7 @@ rest("/users")
           // DBにUserデータを保存 
           .to("sql:insert into user(name, email) values(:#name,:#email)")
           // [サブルート呼び出し(非同期)]ユーザへメールを送信
-          .wireTap("direct:createuserMail")
+          .wireTap("direct:createdUserNotificationMail")
           // ユーザの追加を他システムに通知するためのイベント(XML)をキューに登録する
           .to("xslt://sample/usercreated.xsl").to("jms:UserCreated")
           // 成功を応答する
@@ -50,7 +50,7 @@ rest("/users")
         .end();
 
 // メールの文面をテンプレートを用いて作成し、ユーザへメールを送信(サブルート)
-from("direct:createuserMail")
+from("direct:createdUserNotificationMail")
   .to("velocity:etc/createduser.vm")
   .setHeader("to", simple("${body.email}"))
   .to("smtp://smtpserver?password={{smtp_password}}&username={{smtp_user}}");
