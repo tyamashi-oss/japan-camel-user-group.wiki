@@ -51,7 +51,7 @@ rest("/users")
         // エラーやサービスがクローズされている場合には、失敗を応答する
         .onFallback()
           .setHeader(Exchange.HTTP_RESPONSE_CODE, constant(503))
-          .transform().constant("Fallback message")
+          .transform().constant("{result:\"false\"}")
         .end();
 
 // [サブルート] メールの文面をテンプレートを用いて作成し、ユーザへメールを送信
