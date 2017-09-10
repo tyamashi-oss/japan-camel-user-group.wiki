@@ -2,10 +2,11 @@
 
 ## 次回の勉強会
   * 「**第１回 Camel in Action 読書会**」**2017/09/26(火) 19:00〜** [Red Hat株式会社 東京オフィス 8F](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
-    * 第１回目となります。Camelの概要を説明する内容にもなっていますのでこの回だけ興味あるという方も、是非ご参加ください。
+    * 第１回目となります。Camelの概要を説明する内容にもなっていますのでこの回だけ興味あるという方も、是非ご参加ください。「**[なぜ今Camelを学ぶ必要があるのか？](http://jcug-oss.github.io/article/why-should-we-learn-camel)**」
+
     * まだ書籍をご購入いただいていない方は、購入せずに当日ご参加ください。
       * Claus Ibsen氏によりいくつかEBookを提供頂いておりますので、継続してご参加いただける方にお渡しします。数に限りがありますので予めご了承ください。
-    * 当日は同時に今後の運営方法についてもご相談させてください。
+    * 当日は同時に今後の運営方法についてもご相談させて頂きます。
 
 ## ニュース
 * [2017/09/10のニュース] 
@@ -32,11 +33,12 @@ JCUGは、Apache CamelをFuseとして製品サブスクリプション販売を
     * 第１回 読書会2017/09/26(火) 19:00〜
 
 ##  公開資料
-* [Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc) (2017/08/10)
-  > Camelのメモリ使用量を実測し、メモリ使用量の傾向と変動要素との関係を解説します。 最後に、幾つかのQ&Aを通じて、開発時のメモリ関連のベストプラクティスを紹介します。
-* 
+* 「**[なぜ今Camelを学ぶ必要があるのか？](http://jcug-oss.github.io/article/why-should-we-learn-camel)**」
+  > Camelは、プログラマの能力を一段と引き上げる洗練されたツールで、すべてのJavaプログラマが学ぶ価値のあるものだ。
 * 「[Apache Camel 2.19.0 の新機能](http://qiita.com/tadayosi/items/ab5c548b4ea500665e65)」
   > Apache Camel 2.19.0 がリリースされたので、注目機能をまとめてみる。
+* [Camelのメモリ使用傾向](https://github.com/tomonari-yamashita/japan-camel-user-group/blob/master/camel-mem-usage/camel-mem-usage.adoc) (2017/08/10)
+  > Camelのメモリ使用量を実測し、メモリ使用量の傾向と変動要素との関係を解説します。 最後に、幾つかのQ&Aを通じて、開発時のメモリ関連のベストプラクティスを紹介します。
 
 ###  フォーラム
 * 準備中
