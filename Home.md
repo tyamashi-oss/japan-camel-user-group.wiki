@@ -1,5 +1,7 @@
 # Japan Camel User Group (JCUG)
 
+<meta http-equiv="refresh" content="0; URL='https://jcug-oss.github.io/'" />
+
 ## 次回の勉強会
   * 「**第１回 Camel in Action 読書会**」**2017/09/26(火) 19:00〜** [Red Hat株式会社 東京オフィス 8F](https://www.redhat.com/ja/files/resources/ja-rhkk-map-2013.pdf)
     * 第１回目となります。Camelの概要を説明する内容にもなっていますのでこの回だけ興味あるという方も、是非ご参加ください。「**[なぜ今Camelを学ぶ必要があるのか？](http://jcug-oss.github.io/article/why-do-we-have-to-learn-camel-q)**」
