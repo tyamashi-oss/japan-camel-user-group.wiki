@@ -8,6 +8,9 @@
     * 当日は同時に今後の運営方法についてもご相談させてください。
 
 ## ニュース
+* [2017/09/10のニュース] 
+  * 「**[なぜ今Camelを学ぶ必要があるのか？](http://jcug-oss.github.io/article/why-should-we-learn-camel)**」
+    > Camelは、プログラマの能力を一段と引き上げる洗練されたツールで、すべてのJavaプログラマが学ぶ価値のあるものだ。
 * [2017/08/31のニュース] 
   * 「**[Apache Camel 2.19.0 の新機能](http://qiita.com/tadayosi/items/ab5c548b4ea500665e65)**」
     > Apache Camel 2.19.0 がリリースされたので、注目機能をまとめてみる。
