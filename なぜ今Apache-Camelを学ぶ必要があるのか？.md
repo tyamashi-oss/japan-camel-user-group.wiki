@@ -1,3 +1,7 @@
+<script language="javascript">
+window.location.href = "https://jcug-oss.github.io/article/why-do-we-have-to-learn-camel-q"
+</script>
+
 ## はじめに
 Apache Camelの開発者であるClaus Ibsen氏は、Camelのことを「ツールボックス」と表現している。Camelは、プログラマの能力を一段と引き上げる洗練されたツールで、すべてのJavaプログラマが学ぶ価値のあるものだ。
 
